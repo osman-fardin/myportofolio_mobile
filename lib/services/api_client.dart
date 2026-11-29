@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/project.dart';
+import 'package:myportofolio_mobile/models/experience.dart';
 
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
@@ -104,6 +105,43 @@ class ApiClient {
       throw const ApiException(
         0,
         'Format proyek dari server tidak sesuai API.',
+      );
+    }
+  }
+
+  Future<List<Experience>> getExperiences() async {
+    final decoded = _decode(await _request('/api/v1/experiences/'));
+    try {
+      return (decoded as List)
+          .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      throw const ApiException(0, 'Format daftar pengalaman tidak sesuai API.');
+    }
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _request(
+      '/api/v1/experiences/',
+      post: true,
+      token: token,
+      body: experience.toJson(),
+    );
+    if (response.statusCode != 201) {
+      throw const ApiException(
+        0,
+        'Server belum mengonfirmasi pembuatan pengalaman.',
+      );
+    }
+    try {
+      return Experience.fromJson(_decode(response) as Map<String, dynamic>);
+    } catch (_) {
+      throw const ApiException(
+        0,
+        'Format pengalaman dari server tidak sesuai API.',
       );
     }
   }
