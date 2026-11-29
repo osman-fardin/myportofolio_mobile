@@ -14,6 +14,11 @@ class MyHomePage extends StatelessWidget {
     ItemHomepage('Lihat Proyek', Icons.folder, PortfolioColors.navy),
     ItemHomepage('Tambah Proyek', Icons.add_circle, PortfolioColors.cloud),
     ItemHomepage(
+      'Lihat Pengalaman',
+      Icons.history_edu_outlined,
+      PortfolioColors.cloudSoft,
+    ),
+    ItemHomepage(
       'Tambah Pengalaman',
       Icons.work_outline,
       PortfolioColors.walnut,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/theme/portfolio_theme.dart';
@@ -8,7 +9,13 @@ import 'package:provider/provider.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 
-enum PortfolioDestination { home, projects, addProject, addExperience }
+enum PortfolioDestination {
+  home,
+  projects,
+  experiences,
+  addProject,
+  addExperience,
+}
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({required this.destination, super.key});
@@ -23,7 +30,8 @@ class LeftDrawer extends StatelessWidget {
     Scaffold.of(context).closeDrawer();
     if (target == destination) return;
 
-    if (target == PortfolioDestination.addProject &&
+    if ((target == PortfolioDestination.addProject ||
+            target == PortfolioDestination.addExperience) &&
         !await ensureLoggedIn(context)) {
       return;
     }
@@ -35,6 +43,7 @@ class LeftDrawer extends StatelessWidget {
         builder: (_) => switch (target) {
           PortfolioDestination.home => const MyHomePage(),
           PortfolioDestination.projects => const ProjectListScreen(),
+          PortfolioDestination.experiences => const ExperienceListScreen(),
           PortfolioDestination.addProject => const ProjectFormPage(),
           PortfolioDestination.addExperience => const ExperienceFormPage(),
         },
@@ -104,6 +113,12 @@ class LeftDrawer extends StatelessWidget {
               PortfolioDestination.projects,
               'Lihat Proyek',
               Icons.folder_outlined,
+            ),
+            _destinationTile(
+              context,
+              PortfolioDestination.experiences,
+              'Lihat Pengalaman',
+              Icons.history_edu_outlined,
             ),
             _destinationTile(
               context,
