@@ -1,5 +1,7 @@
 # My Portfolio Mobile
 
+[![CI](https://github.com/osman-fardin/myportofolio_mobile/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/osman-fardin/myportofolio_mobile/actions/workflows/main.yaml)
+
 Aplikasi portofolio berbasis Flutter untuk pengembangan antarmuka mobile pada
 mata kuliah Pemrograman Berbasis Platform. Proyek ini dikembangkan terpisah dari
 [backend Django](https://github.com/osman-fardin/myportofolio).
@@ -13,18 +15,19 @@ mata kuliah Pemrograman Berbasis Platform. Proyek ini dikembangkan terpisah dari
 ## Features
 
 - Kartu informasi pemilik portofolio dan pesan sambutan.
-- Empat kartu aksi: Lihat Proyek, Tambah Proyek, Tambah Pengalaman, dan Logout.
-- Feedback SnackBar dan warna aksi berbeda: navy, cloud, walnut, dan copper.
+- Lima kartu aksi: Lihat Proyek, Tambah Proyek, Lihat Pengalaman, Tambah Pengalaman, dan Logout.
+- Feedback SnackBar dan warna aksi mengikuti palet navy, cloud, cloudSoft, walnut, dan copper.
 - Tampilan mengikuti web: latar paper, Space Grotesk, header bergaris, dan panel About.
 - Foto, tekstur latar, serta font tersedia sebagai aset lokal.
 - Layout yang dapat digulir, dukungan teks diperbesar, dan aktivasi menu melalui keyboard.
-- Drawer bersama dengan Home, Tambah Proyek, dan Tambah Pengalaman.
+- Drawer bersama untuk Home, daftar Project/Experience, kedua formulir, dan login/logout.
 - Form proyek dengan validasi, dialog ringkasan, dan reset setelah konfirmasi.
-- Form Experience dengan enam field, pemilih tanggal/jam, dan ringkasan lokal,
-  dapat dibuka melalui kartu serta drawer.
+- Form Experience dengan enam field, pemilih tanggal/jam, guard token, POST API,
+  serta konfirmasi server dan akses kembali ke daftar.
 - Reset draft Experience dengan konfirmasi; pembatalan mempertahankan isian.
 - Daftar/detail proyek publik dari API Django, refresh, empty/error state, dan retry.
-- Login token di memori, logout dengan pencabutan token, guard form Project,
+- Daftar/detail Experience publik, refresh/retry/empty state, dan metadata serializer.
+- Login token di memori, logout dengan pencabutan token, guard kedua form,
   serta POST proyek dengan konfirmasi hanya setelah respons 201.
 
 ## Technology
@@ -62,14 +65,15 @@ flutter run -d chrome --web-port=8774 --dart-define=API_BASE_URL=http://localhos
 - `lib/main.dart`: titik masuk, pemilihan tema, dan pendaftaran lisensi font.
 - `lib/config.dart`: API_BASE_URL; emulator debug memakai 10.0.2.2:8000,
   release memakai HTTPS kecuali di-override dengan --dart-define.
-- `lib/models/project.dart`: model JSON sesuai serializer backend lama.
+- `lib/models/`: model JSON Project dan Experience sesuai serializer backend.
 - `lib/services/`: ApiClient HTTP dan AuthState token di memori.
 - `lib/screens/project_list_screen.dart`, `project_detail_screen.dart`: data publik.
 - `lib/screens/login_screen.dart`: form login dan feedback autentikasi.
 - `lib/widgets/auth_guard.dart`: guard login dan logout.
 - `lib/screens/menu.dart`: halaman utama dan InfoCard.
 - `lib/screens/project_form.dart`: formulir proyek dan POST bertoken ke backend.
-- `lib/screens/experience_form.dart`: formulir pengalaman dan dialog ringkasan.
+- `lib/screens/experience_form.dart`: formulir pengalaman dan POST bertoken.
+- `lib/screens/experience_list_screen.dart`, `experience_detail_screen.dart`: daftar/detail publik.
 - `lib/forms/experience_validation.dart`: aturan validasi input Experience.
 - `lib/widgets/date_time_form_field.dart`: field tanggal/jam yang mengikuti siklus Form.
 - `lib/widgets/project_card.dart`: model ItemHomepage dan widget ItemCard.
@@ -90,9 +94,15 @@ flutter test
 dart format --output=none --set-exit-if-changed lib test
 ```
 
+Verifikasi Assignment 9: **116 test Flutter lulus** (32 test baru untuk
+model/client Experience, daftar/detail, guard, POST dan refresh). Analyze dan
+format bersih. Backend tetap 278 test lulus tanpa perubahan kode. Pengujian
+menggunakan MockClient dan fixture; verifikasi browser/build dijelaskan pada
+bagian integrasi dan catatan akhir tugas.
+
 Verifikasi Tutorial 10: 84 test lulus dengan coverage, analisis statis dan format
 bersih. Test memakai MockClient agar hasil tidak bergantung server live.
-Test mencakup isi kartu, layout dan teks 200%, pesan keempat aksi, tap berulang,
+Test mencakup isi kartu, layout dan teks 200%, pesan aksi, tap berulang,
 keyboard, warna unik, serta kontras teks/ikon pada warna terang dan gelap.
 Test juga memeriksa perubahan susunan kartu dan keterjangkauan About/footer.
 Sebelas test form Project mencakup input wajib, batas panjang, URL, urutan tampilan,
@@ -137,8 +147,8 @@ teks besar, dua kolom pada lebar menengah, dan empat pada layar lebar. Setiap ak
 melalui SnackBar. Kartu Tambah Proyek dan Tambah Pengalaman membuka form masing-masing;
 drawer menghubungkan halaman utama, daftar, dan kedua form. Lihat Proyek mengambil
 data publik dari Django; Logout mencabut token dan membersihkan sesi lokal.
-Project sudah memakai API, sedangkan Experience masih pratinjau lokal dari
-Tugas 8. Build iOS/desktop belum diverifikasi.
+Project dan Experience sudah memakai API. Form Experience Tugas 8
+dikembangkan menjadi pengiriman terautentikasi pada Assignment 9. Build iOS/desktop belum diverifikasi.
 
 ### Weekly Progress
 
@@ -147,6 +157,7 @@ Tugas 8. Build iOS/desktop belum diverifikasi.
 | Tutorial 08, 11 November 2026 | Halaman utama, identitas, tiga kartu aksi, SnackBar, dan widget test; PR #1 merged pada checkpoint `e642989`. |
 | Tugas 7, 14–15 November 2026 | Warna kartu pada `050626a`, adaptasi UI web pada `9bf2248`, 15 widget test, serta enam refleksi pada README ini. |
 | Tutorial 09, 17 November 2026 | Material UI pada `c882558`, pemisahan screen/widget pada `07e3c0c`, form pada `d8ad32c`, serta drawer/navigasi dengan total 31 test. |
+| Assignment 9, 29 November 2026 | Integrasi Experience GET/POST, model JSON bertipe, daftar/detail publik, guard dan refresh sesudah simpan, unit/widget test, badge dan refleksi. |
 | Tutorial 10, 24 November 2026 | Model/API client, daftar/detail publik, token session, guard dan POST Project, serta workflow CI/APK. Verifikasi lokal tidak membuktikan Actions/deploy sudah berjalan. |
 | Tugas 8, 22 November 2026 | Validasi pada `c8a3dcf`, form Experience/picker/dialog, kartu keempat, drawer bersama dan reset dengan konfirmasi; total 64 test. |
 
@@ -203,7 +214,8 @@ wajib, sedangkan waktu selesai boleh kosong untuk pengalaman yang masih
 berlangsung. Waktu selesai yang lebih awal ditolak; waktu yang sama diterima.
 
 ExperienceFormPage memakai StatefulWidget, Form, dan GlobalKey<FormState>.
-Simpan memvalidasi seluruh field sebelum menampilkan semua isian dalam dialog.
+Simpan memvalidasi seluruh field sebelum mengirim POST bertoken ke API.
+Dialog konfirmasi hanya muncul setelah respons 201 dan memakai nilai dari server.
 OK atau pembatalan dialog mempertahankan draft untuk dikoreksi. Picker tanggal
 diikuti picker jam; membatalkan salah satunya tidak mengubah nilai lama. Nilai
 awal mulai mengikuti waktu sekarang, dan waktu selesai dapat dihapus kembali
@@ -215,8 +227,9 @@ halaman dibuka, dan waktu selesai menjadi kosong. Fitur ini hanya mengubah draft
 
 Komponen DateTimeFormField menggabungkan hasil [showDatePicker](https://pub.dev/documentation/material_ui/latest/material_ui/showDatePicker.html)
 dan [showTimePicker](https://pub.dev/documentation/material_ui/latest/material_ui/showTimePicker.html)
-sebelum memperbarui nilai FormField. Data belum dikirim ke API. Validasi lokal
-tidak menggantikan pembersihan teks, validasi, dan permission backend.
+sebelum memperbarui nilai FormField. Timestamp dikirim sebagai ISO 8601 UTC;
+respons dikonversi ke zona perangkat saat ditampilkan. Validasi lokal tidak
+menggantikan pembersihan teks, validasi, dan permission backend.
 
 ## Navigation
 
@@ -271,13 +284,61 @@ gambar kosong tidak ditampilkan dan gambar gagal diberi fallback. Flutter Web
 memakai WebHtmlElementStrategy.prefer untuk menampilkan gambar publik lintas
 origin. Ini mengatasi gambar static Django development yang tidak memiliki
 header CORS untuk canvas, tanpa memperluas CORS backend di luar API.
-Experience tetap memakai form lokal Tugas 8; integrasi bagian itu untuk tugas
-selanjutnya. Empat role backend dan kebijakan Projects tetap dipertahankan.
+Pada checkpoint Tutorial 10, Experience masih memakai form lokal Tugas 8.
+Integrasi Experience ditambahkan pada Assignment 9. Empat role backend dan kebijakan Projects tetap dipertahankan.
 
 Token di memori hilang ketika aplikasi direstart/halaman direload. Tidak ada
 token, password, atau database yang disertakan ke repo. Generated *.g.dart
 di-ignore dan dibuat kembali setelah pub get. Generator versi saat ini tidak
 memerlukan --delete-conflicting-outputs yang dicontohkan PDF.
+
+## Assignment 9: Experience Integration
+
+Bagian ini memakai endpoint Experience dari [repo backend Django](https://github.com/osman-fardin/myportofolio),
+bukan membuat model baru. GET `/api/v1/experiences/` bersifat publik; POST
+memerlukan `Authorization: Token <key>`. Login tidak mengubah permission:
+Guest/Reader membaca, Editor dapat memperbarui sesuai permission backend,
+sedangkan pembuatan/penghapusan tetap milik owner/superuser.
+
+Experience memakai enam field input: title, description, category, thumbnail,
+started_at, dan ended_at. ID serta metadata description_points/category_label/
+is_ongoing/star_count/is_starred hanya dibaca. Thumbnail dan waktu selesai
+boleh null. List memuat Future sekali pada initState, menyediakan refresh,
+error/retry, dan empty state. Detail menampilkan seluruh field serializer.
+
+Guard melindungi kartu, drawer, direct route dan pengiriman form. HTTP 401
+menghapus sesi dan meminta login ulang sambil mempertahankan draft; POST tidak
+diulang otomatis. HTTP 403 menampilkan penolakan izin dan mempertahankan sesi.
+Selama POST, input/tombol dinonaktifkan. Konfirmasi memakai respons 201, lalu
+**Lihat daftar** kembali dan memuat ulang daftar agar entri baru langsung muncul.
+OK mempertahankan draft seperti perilaku form sebelumnya. Reset tetap lokal.
+
+Backend lokal (jalankan dari repo Django):
+
+```bash
+source env/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Flutter (terminal terpisah):
+
+```bash
+flutter pub get
+dart run build_runner build
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+URL backend rilis yang dikonfigurasi: [PWS](https://muhammad-osman-myportofolio.pws.cs.ui.ac.id).
+URL API untuk verifikasi: [Experience](https://muhammad-osman-myportofolio.pws.cs.ui.ac.id/api/v1/experiences/).
+**Pada pemeriksaan 29 November 2026, endpoint tersebut dan endpoint token
+masih merespons 404.** Pemilik perlu memeriksa deployment backend sebelum
+integrasi publik dapat diverifikasi end-to-end. Keberhasilan lokal tidak
+membuktikan PWS sudah diperbarui. Konfigurasi/deployment PWS tidak diubah
+pada tugas ini. Untuk localhost, pastikan backend berada pada port 8000;
+emulator Android debug memakai 10.0.2.2:8000. URL perangkat fisik harus dapat
+dijangkau perangkat, dan build release memerlukan HTTPS.
 
 ## CI and Android Artifact
 
@@ -295,9 +356,8 @@ flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://local
 flutter build apk --release
 ```
 
-Workflow baru berjalan setelah push/PR oleh pemilik repo. Status Actions hijau,
-unggahan artifact di GitHub, dan deployment backend belum diklaim selesai dari
-verifikasi lokal. Backend token harus dipasang/migrasi oleh pemilik sebelum
+Workflow berjalan pada PR dan push ke main. Hasil Actions untuk setiap
+checkpoint harus diperiksa secara terpisah dari verifikasi lokal. Backend token harus dipasang/migrasi oleh pemilik sebelum
 login ke server deployment tersedia. APK memakai signing debug bawaan proyek
 untuk latihan, bukan konfigurasi publikasi Play Store.
 
@@ -308,7 +368,23 @@ guard, login, POST 201, logout, daftar/detail, dan gambar publik. Setelah
 perbaikan gambar lintas origin, sesi browser terakhir mencatat nol error/warning.
 QA memakai salinan database dan akun sementara yang kemudian dibersihkan.
 Build Android sudah diverifikasi, tetapi APK belum dijalankan pada perangkat;
-iOS/macOS dan Actions remote belum diverifikasi.
+iOS/macOS belum diverifikasi. Pada audit 29 November, Actions Tutorial 10
+[run 45414250559](https://github.com/osman-fardin/myportofolio_mobile/actions/runs/45414250559)
+terverifikasi sukses dan artifact app-release-apk tersedia. Actions Assignment 9
+perlu diperiksa kembali setelah perubahan ini dipush.
+
+
+Verifikasi lokal Assignment 9 pada 29 November: 116 test Flutter lulus,
+analyze/format bersih, build web JavaScript serta APK release sekitar 54,3 MB
+berhasil. Chrome pada 320/390/1280 px memeriksa daftar/detail publik, guard,
+login, POST 201 dan hasil baru langsung pada daftar, token dicabut→401,
+login ulang dengan draft tetap utuh tanpa POST otomatis, serta logout.
+HTTP 401 sengaja muncul pada uji revokasi; sesi baca akhir mencatat nol
+error/warning. Tidak ada klaim APK sudah dijalankan di perangkat Android
+atau pengujian iOS/macOS. QA memakai database/akun sementara, lalu browser,
+server, database dan kredensial QA dibersihkan; database asli tidak berisi
+entri QA. Badge mengikuti status branch main dan belum membuktikan commit
+Assignment 9 sudah melalui Actions sampai branch ini dipush/PR.
 
 Rujukan: [DRF TokenAuthentication](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication),
 [django-cors-headers](https://github.com/adamchainz/django-cors-headers),
@@ -550,6 +626,75 @@ dicatat pada Development Progress dan Project Form.
    [form dan validasi](https://docs.flutter.dev/cookbook/forms/validation),
    [perubahan nilai FormField](https://api.flutter.dev/flutter/widgets/FormFieldState/didChange.html).
 
+### Assignment 9
+
+1. **Model JSON dan metadata server**
+
+   `@JsonSerializable(fieldRename: FieldRename.snake)` memetakan `startedAt`
+   menjadi `started_at` dan menghasilkan `fromJson`/`toJson` pada satu model.
+   Widget menangani input/tampilan, sementara kontrak JSON berada pada
+   `Experience`. `@JsonKey(includeToJson: false)` mengecualikan ID dan metadata
+   yang dikelola server. Ini mengurangi risiko Map mentah dengan nama field
+   salah atau payload yang membawa data read-only. Contoh bug yang dapat
+   dicegah adalah mengirim `startedAt` sehingga backend mengabaikannya dan
+   memakai default waktu sekarang. Unit test memeriksa key payload, ID/star
+   tidak dikirim, nilai nullable, serta offset waktu yang dinormalisasi ke UTC.
+   Code generation membantu pemetaan; validasi serializer tetap diperlukan.
+   Rujukan: [json_serializable](https://pub.dev/packages/json_serializable).
+
+2. **FutureBuilder dan kegagalan HTTP**
+
+   `ExperienceListScreen` memperoleh Future pada `initState()`, sehingga
+   rebuild tampilan tidak membuat GET baru. Refresh secara eksplisit mengganti
+   Future melalui `setState`. Jika GET dibuat di `build()`, rebuild dapat
+   mengulangi request, loading, dan trafik tanpa tindakan pengguna. Widget
+   test memeriksa hitungan request saat pemuatan dan refresh.
+
+   `ApiException` mempertahankan informasi status serta pesan yang dapat
+   ditampilkan tanpa membocorkan body HTML. Nilai null tidak membedakan data
+   kosong, kegagalan jaringan, token tidak valid, dan penolakan izin.
+   `FutureBuilder` menangani error/retry; form memakai status 401 untuk login
+   ulang dan 403 untuk pesan permission. Tidak ada dialog sukses sebelum 201.
+   Rujukan: [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html).
+
+3. **SessionAuthentication dan TokenAuthentication**
+
+   Autentikasi sesi memakai cookie session Django dan pemeriksaan CSRF untuk
+   request tulis. Ini tetap diperlukan untuk alur web/browser lama yang telah
+   memakai sesi. Flutter memakai token yang diperoleh dari endpoint login
+   lalu dikirim pada header `Authorization: Token ...`, sehingga tidak perlu
+   mengelola cookie sesi web untuk operasi API.
+
+   Backend mendukung keduanya tanpa mengganti permission Experience. Pada
+   proyek ini token invalid mendapat 401 tanpa fallback ke cookie pengguna
+   lain; request tanpa header tetap menjaga perilaku anonymous 403 lama.
+   Token disimpan hanya di memori dan dibersihkan saat logout, restart/reload,
+   atau 401. HTTPS tetap diperlukan untuk melindungi kredensial/token selama
+   transmisi; login bukan bukti izin create untuk Reader/Editor.
+   Rujukan: [DRF authentication](https://www.django-rest-framework.org/api-guide/authentication/).
+
+4. **Pipeline build dan berkas generated**
+
+   Job `build` memanggil reusable workflow `very_good_workflows` v2. Workflow
+   memasang Flutter yang dipatok, mengambil dependency, menjalankan setup
+   generator, memeriksa format dan analisis statis, lalu menjalankan test
+   beserta coverage. `min_coverage: 0` tidak memberi ambang cakupan tambahan;
+   keberhasilan job tetap memerlukan test lulus. MultiProvider tetap
+   menyediakan ApiClient dan AuthState untuk pemisahan layanan dari UI.
+
+   Job `build_apk` memakai `needs: build`, sehingga hanya berjalan setelah
+   verifikasi sebelumnya sukses. Job ini memasang Java/Flutter, menjalankan
+   pub get dan generator pada runner terpisah, membangun APK release dengan
+   API_BASE_URL, lalu mengunggah artifact `app-release-apk`.
+
+   `*.g.dart` adalah hasil yang dapat dihasilkan kembali dari model/anotasi.
+   Mengabaikannya mengurangi diff serta konflik generated, tetapi mewajibkan
+   generator pada setiap fresh clone dan job CI yang membutuhkannya. File
+   tersebut diabaikan oleh analisis langsung, bukan berarti boleh tidak ada
+   ketika library model dikompilasi. Perintah versi proyek adalah
+   `dart run build_runner build`; flag lama pada contoh materi tidak diperlukan.
+   Rujukan: [workflow yang digunakan](https://github.com/VeryGoodOpenSource/very_good_workflows/blob/v2/.github/workflows/flutter_package.yml).
+
 ## AI Disclosure
 
 Saya menggunakan OpenAI Codex untuk penjelasan konsep, penyiapan proyek,
@@ -583,3 +728,18 @@ teks besar, posisi widget harus selesai diperbarui sebelum tap. Perbaikannya
 ada pada sinkronisasi test, bukan menyembunyikan kegagalan tap. Validasi lokal
 juga hanya memeriksa input yang direncanakan untuk form; ia tidak menggantikan
 pembersihan HTML, permission, validasi server, atau pengujian platform native.
+
+Pada Assignment 9, bantuan Codex mencakup penjelasan kontrak JSON Experience,
+penyuntingan model/client, layar daftar/detail, guard dan pengiriman form,
+pengujian, serta dokumentasi/refleksi. Prompt log menyajikan ringkasan konsep;
+cakupan pekerjaan dicatat pada disclosure ini.
+
+Pemeriksaan menemukan dialog sukses melampaui tinggi layar 320 piksel dengan
+teks 200%; dialog diperbaiki agar judul dan kontennya dapat digulir. Assertion
+test awal juga sempat memilih AbsorbPointer milik Navigator, bukan formulir.
+Test diperbaiki untuk memeriksa tombol nonaktif dan callback submit yang sudah
+terantre; ini menunjukkan bahwa pemilihan widget pada test juga perlu ditinjau.
+Koreksi tersebut dilakukan dalam sesi bantuan dan tidak diklaim sebagai
+perbaikan manual terpisah. Hasil lokal tidak membuktikan endpoint PWS atau
+Actions Assignment 9 sudah tersedia; keduanya perlu diperiksa setelah deployment
+atau push oleh pemilik.
