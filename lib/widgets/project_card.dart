@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/theme/portfolio_theme.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
@@ -67,9 +68,15 @@ class ItemCard extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => const ProjectFormPage()),
               );
             } else if (item.name == 'Tambah Pengalaman') {
+              if (!await ensureLoggedIn(context) || !context.mounted) return;
               Navigator.push<void>(
                 context,
                 MaterialPageRoute(builder: (_) => const ExperienceFormPage()),
+              );
+            } else if (item.name == 'Lihat Pengalaman') {
+              Navigator.push<void>(
+                context,
+                MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
               );
             } else if (item.name == 'Lihat Proyek') {
               Navigator.push<void>(

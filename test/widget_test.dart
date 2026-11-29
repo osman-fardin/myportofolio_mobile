@@ -103,8 +103,9 @@ void main() {
           expect(lastCard.top, greaterThan(firstCard.bottom));
           expect(lastCard.left, firstCard.left);
         } else {
-          expect(lastCard.top, firstCard.top);
-          expect(lastCard.left, greaterThan(firstCard.right));
+          // Five actions wrap onto a second row in the four-column desktop grid.
+          expect(lastCard.top, greaterThan(firstCard.bottom));
+          expect(lastCard.left, firstCard.left);
         }
         expect(tester.takeException(), isNull);
       },

@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text(
-                  'Masuk untuk menambahkan proyek. Hak akses tetap diperiksa oleh server.',
+                  'Masuk untuk menambahkan entri portofolio. Hak akses tetap diperiksa oleh server.',
                 ),
                 const SizedBox(height: 24),
                 TextFormField(

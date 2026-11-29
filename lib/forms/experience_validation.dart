@@ -1,5 +1,5 @@
 /// Aturan input lokal berdasarkan Experience pada backend portofolio.
-/// Validasi backend tetap diperlukan ketika aplikasi nanti terhubung ke API.
+/// Serializer backend tetap memvalidasi payload setelah dikirim melalui API.
 abstract final class ExperienceValidation {
   static const defaultCategory = 'full-time';
   static const categories = {

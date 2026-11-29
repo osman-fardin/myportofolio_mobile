@@ -1,7 +1,7 @@
 # AI Prompt Log
 
 Dokumen ini memuat ringkasan pertanyaan dan penjelasan konsep dari diskusi
-dengan OpenAI Codex selama Tutorial 08–10 dan Tugas 7–8. Prompt disajikan
+dengan OpenAI Codex selama Tutorial 08–10 dan Tugas 7–9. Prompt disajikan
 sebagai ringkasan topik pembelajaran, bukan transkrip literal percakapan.
 
 ## 1. Memahami Flutter dan menyiapkan proyek
@@ -342,3 +342,68 @@ berkas static. Pemakaian gambar lintas origin pada canvas memerlukan izin yang
 sesuai dari server gambar. WebHtmlElementStrategy.prefer menampilkan gambar
 publik melalui elemen HTML, sehingga kebijakan CORS backend tetap dapat
 dibatasi pada API. Token autentikasi tidak disertakan pada URL gambar.
+
+## 22. Memahami model JSON Experience dan representasi waktu
+
+**Prompt (ringkasan):**
+
+> Bagaimana serializer Experience pada Django dipetakan ke model Dart bertipe?
+> Jelaskan pemisahan field input dan metadata server, penanganan nilai null,
+> serta konversi timestamp yang memiliki offset zona waktu.
+
+**Hasil penggunaan:**
+
+AI menjelaskan pemetaan snake_case melalui JsonSerializable serta pengecualian
+ID dan metadata dari payload POST. Thumbnail dan waktu selesai dapat bernilai
+null. Timestamp dinormalisasi ke UTC untuk pertukaran data dan dikonversi ke
+zona perangkat saat ditampilkan, sehingga waktu yang sama tidak bergeser
+ketika diterima dari offset yang berbeda.
+
+## 23. Memahami daftar publik dan pembaruan data
+
+**Prompt (ringkasan):**
+
+> Mengapa Future untuk daftar Experience disimpan pada initState?
+> Jelaskan hubungan FutureBuilder, RefreshIndicator, serta penanganan kondisi
+> pemuatan, kegagalan, dan daftar kosong. Bagaimana daftar diperbarui setelah
+> formulir berhasil menyimpan data?
+
+**Hasil penggunaan:**
+
+AI menjelaskan bahwa penyimpanan Future mencegah rebuild memulai permintaan
+berulang. Refresh mengganti Future secara eksplisit, sedangkan kegagalan
+ditampilkan terpisah dari hasil kosong. Route formulir mengembalikan hasil
+ke daftar; konfirmasi penyimpanan memicu GET baru agar daftar memakai data
+terbaru dari backend.
+
+## 24. Memahami autentikasi dan pengiriman formulir Experience
+
+**Prompt (ringkasan):**
+
+> Bagaimana ensureLoggedIn dan AuthState digunakan pada pembukaan serta
+> pengiriman formulir Experience? Jelaskan perbedaan respons 201, 401, dan
+> 403 serta cara mempertahankan draft ketika autentikasi perlu diulang.
+
+**Hasil penggunaan:**
+
+AI menjelaskan bahwa token mengidentifikasi pengguna tanpa mengubah permission
+backend. Respons 201 mengonfirmasi data tersimpan; 401 membersihkan sesi dan
+meminta login ulang, sedangkan 403 menandakan penolakan izin. Form tetap
+tersimpan pada State selama login ulang, dan POST tidak diulang otomatis
+untuk menghindari pembuatan entri tanpa tindakan pengguna.
+
+## 25. Memahami pengujian integrasi tanpa ketergantungan server
+
+**Prompt (ringkasan):**
+
+> Bagaimana MockClient dan widget test saling melengkapi saat menguji integrasi
+> Experience? Jelaskan pemeriksaan kontrak JSON, header token, respons tidak
+> valid, submit ganda, serta perubahan antarmuka setelah login dan penyimpanan.
+
+**Hasil penggunaan:**
+
+AI menjelaskan bahwa MockClient memeriksa permintaan HTTP dan respons secara
+terkendali, sementara widget test memeriksa interaksi serta tampilan yang
+dihasilkan. Respons yang ditunda membantu memeriksa pemuatan dan pencegahan
+submit ganda. Pengujian tersebut melengkapi pemeriksaan end-to-end, tetapi
+tidak membuktikan deployment atau workflow remote sudah berhasil.

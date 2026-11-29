@@ -33,7 +33,11 @@ Future<bool> ensureLoggedIn(BuildContext context) async {
 }
 
 class LoginRequired extends StatelessWidget {
-  const LoginRequired({super.key});
+  const LoginRequired({
+    this.message = 'Login untuk membuka formulir proyek.',
+    super.key,
+  });
+  final String message;
   @override
   Widget build(BuildContext context) => Center(
     child: Padding(
@@ -41,7 +45,7 @@ class LoginRequired extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('Login untuk membuka formulir proyek.'),
+          Text(message),
           const SizedBox(height: 16),
           ElevatedButton(
             onPressed: () => ensureLoggedIn(context),
