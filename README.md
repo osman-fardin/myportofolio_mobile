@@ -332,11 +332,14 @@ flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
 
 URL backend rilis yang dikonfigurasi: [PWS](https://muhammad-osman-myportofolio.pws.cs.ui.ac.id).
 URL API untuk verifikasi: [Experience](https://muhammad-osman-myportofolio.pws.cs.ui.ac.id/api/v1/experiences/).
-**Pada pemeriksaan 29 November 2026, endpoint tersebut dan endpoint token
-masih merespons 404.** Pemilik perlu memeriksa deployment backend sebelum
-integrasi publik dapat diverifikasi end-to-end. Keberhasilan lokal tidak
-membuktikan PWS sudah diperbarui. Konfigurasi/deployment PWS tidak diubah
-pada tugas ini. Untuk localhost, pastikan backend berada pada port 8000;
+**Setelah deployment backend oleh pemilik pada 29 November 2026, API publik
+sudah aktif.** GET Experience dan Projects merespons 200; daftar pada PWS
+masih kosong saat diperiksa. Endpoint token merespons 400 untuk body kosong
+dengan field username/password wajib, sedangkan logout tanpa autentikasi
+ditolak dengan 401. Preflight untuk origin http://localhost:8774 juga diizinkan.
+Pemeriksaan ini belum membuktikan login dan POST dengan akun pemilik di PWS;
+alur tersebut masih perlu diverifikasi menggunakan akun pemilik/superuser.
+Untuk localhost, pastikan backend berada pada port 8000;
 emulator Android debug memakai 10.0.2.2:8000. URL perangkat fisik harus dapat
 dijangkau perangkat, dan build release memerlukan HTTPS.
 
@@ -357,8 +360,9 @@ flutter build apk --release
 ```
 
 Workflow berjalan pada PR dan push ke main. Hasil Actions untuk setiap
-checkpoint harus diperiksa secara terpisah dari verifikasi lokal. Backend token harus dipasang/migrasi oleh pemilik sebelum
-login ke server deployment tersedia. APK memakai signing debug bawaan proyek
+checkpoint harus diperiksa secara terpisah dari verifikasi lokal. Deployment
+backend sudah diperbarui oleh pemilik; verifikasi operasi tulis memakai akun
+pemilik di PWS tetap terpisah dari hasil build. APK memakai signing debug bawaan proyek
 untuk latihan, bukan konfigurasi publikasi Play Store.
 
 Verifikasi akhir Tutorial 10: 278 test backend dan 84 test Flutter lulus;
@@ -370,8 +374,13 @@ QA memakai salinan database dan akun sementara yang kemudian dibersihkan.
 Build Android sudah diverifikasi, tetapi APK belum dijalankan pada perangkat;
 iOS/macOS belum diverifikasi. Pada audit 29 November, Actions Tutorial 10
 [run 45414250559](https://github.com/osman-fardin/myportofolio_mobile/actions/runs/45414250559)
-terverifikasi sukses dan artifact app-release-apk tersedia. Actions Assignment 9
-perlu diperiksa kembali setelah perubahan ini dipush.
+terverifikasi sukses dan artifact app-release-apk tersedia.
+
+Actions Assignment 9 pada
+[run 46242197884](https://github.com/osman-fardin/myportofolio_mobile/actions/runs/46242197884)
+terverifikasi sukses dengan artifact app-release-apk tersedia. Empat commit
+fitur/dokumentasi digabung melalui
+[PR #6](https://github.com/osman-fardin/myportofolio_mobile/pull/6) pada 29 November 2026.
 
 
 Verifikasi lokal Assignment 9 pada 29 November: 116 test Flutter lulus,
@@ -383,8 +392,8 @@ HTTP 401 sengaja muncul pada uji revokasi; sesi baca akhir mencatat nol
 error/warning. Tidak ada klaim APK sudah dijalankan di perangkat Android
 atau pengujian iOS/macOS. QA memakai database/akun sementara, lalu browser,
 server, database dan kredensial QA dibersihkan; database asli tidak berisi
-entri QA. Badge mengikuti status branch main dan belum membuktikan commit
-Assignment 9 sudah melalui Actions sampai branch ini dipush/PR.
+entri QA. Badge mengikuti status branch main; bukti Actions Assignment 9
+di atas mengacu pada run PR yang memeriksa commit tugas tersebut.
 
 Rujukan: [DRF TokenAuthentication](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication),
 [django-cors-headers](https://github.com/adamchainz/django-cors-headers),
@@ -740,6 +749,7 @@ test awal juga sempat memilih AbsorbPointer milik Navigator, bukan formulir.
 Test diperbaiki untuk memeriksa tombol nonaktif dan callback submit yang sudah
 terantre; ini menunjukkan bahwa pemilihan widget pada test juga perlu ditinjau.
 Koreksi tersebut dilakukan dalam sesi bantuan dan tidak diklaim sebagai
-perbaikan manual terpisah. Hasil lokal tidak membuktikan endpoint PWS atau
-Actions Assignment 9 sudah tersedia; keduanya perlu diperiksa setelah deployment
-atau push oleh pemilik.
+perbaikan manual terpisah. Verifikasi lokal, hasil Actions, dan pemeriksaan
+API PWS dicatat terpisah. Respons publik 200 tidak membuktikan login/POST
+dengan akun pemilik di deployment sudah berhasil; pengujian tersebut tetap
+memerlukan akun yang berwenang.
